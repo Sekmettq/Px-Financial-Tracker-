@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <link rel="stylesheet" href="styles/net-worth.css"/>
+  <title>Px Financial Tracker</title>
+</head>
+<body class="body">
+
+  <button class="theme-toggle" id="theme-toggle" type="button"
+  role="switch" aria-checked="false" aria-label="Light mode">
+  <span class="theme-knob"></span>
+</button>
+  
+  <div class="header">
+
+  </div>
+
+    <button class="branched-sidebar__toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+
+  <aside class="branched-sidebar" id="sidebar">
+    <p class="branched-sidebar__brand">Px Menu</p>
+    <div id="menu"></div>
+  </aside>
+
+<main class="has-branched-sidebar">
+
+    <section class="page-section" id="income-expense">
+    <h1 class="stylying">Income & Expense Tracking</h1>
+
+    <p class="month">This Month</p>
+
+    <div class="spend-card">
+      <div class="spend-body">
+        <div class="spend-list" id="spend-list"></div>
+
+        <div class="spend-donut">
+          <svg id="spend-ring" viewBox="0 0 140 110"></svg>
+          <div class="spend-center" id="spend-center"></div>
+        </div>
+      </div>
+
+      <p class="spend-note" id="spend-note" hidden>
+        <span>Showing example data.</span>
+        <button type="button" class="spend-link" id="spend-clear">Clear examples and start fresh</button>
+      </p>
+    </div>
+
+    <div class="dropdown">
+      <button class="dropdown-btn">
+        <span class="label">TTD</span> <span class="arrow">▼</span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#">TTD</a>
+        <a href="#">USD</a>
+        <a href="#">EUR</a>
+        <a href="#">GBP</a>
+        <a href="#">CAD</a>
+        <a href="#">JMD</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat income">
+        <p class="stat-label">Income</p>
+        <p class="stat-value"><span class="code">TTD</span><span class="amount" data-key="income">0.00</span></p>
+      </div>
+
+      <div class="stat expense">
+        <p class="stat-label">Expenses</p>
+        <p class="stat-value"><span class="code">TTD</span><span class="amount" data-key="expenses">0.00</span></p>
+      </div>
+
+      <div class="stat balance">
+        <p class="stat-label">Balance at month end</p>
+        <p class="stat-value"><span class="code">TTD</span><span class="amount" data-key="balance">0.00</span></p>
+      </div>
+    </div>
+
+    <div class="entry-box" id="entry-box">
+      <button type="button" class="entry-toggle">
+        <span>Add entry</span> <span class="arrow">▼</span>
+      </button>
+
+      <div class="entry-panel">
+        <div class="entry-inner">
+          <form class="entry-form" id="entry-form">
+            <div>
+              <label>Type</label>
+              <div id="entry-type"></div>
+            </div>
+
+            <div>
+              <label>Category</label>
+              <div id="entry-category"></div>
+            </div>
+
+            <div class="entry-wide">
+              <label for="entry-description">Description</label>
+              <input type="text" id="entry-description" placeholder="e.g. Supermarket" required>
+            </div>
+
+            <div class="entry-wide">
+              <label for="entry-amount" id="entry-amount-label">Amount (TTD)</label>
+              <input type="number" id="entry-amount" placeholder="0.00" step="0.01" required>
+            </div>
+
+            <button type="submit" class="entry-button">Add</button>
+            <button type="button" class="spend-link entry-wide" id="entry-undo" hidden></button>
+            <p class="entry-hint entry-wide">Saved in this browser only.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <button data-hold-button data-hold-save>Hold to save</button>
+  </section>
+
+    <section class="page-section" id="cash-flow">
+    <h1 class="stylying">Cash Flow & Budgeting</h1>
+
+    <div class="entry-flipper">
+      <span class="current-entry"></span>
+
+      <div class="flip-row">
+        <button type="button" class="flip-button flip-prev">Previous</button>
+        <button type="button" class="flip-button flip-next">Next</button>
+      </div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Spent in <span id="flow-month"></span> (<span id="flow-currency">TTD</span>)</p>
+      <div class="flow-legend">
+        <span><span class="spend-dot" style="background:var(--accent-light)"></span>Spent</span>
+      </div>
+      <div class="flow-bars" id="flow-spent-bars"></div>
+      <div class="flow-stack" id="flow-spent-stack"></div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Cash flow by month</p>
+      <div class="flow-legend">
+        <span><span class="spend-dot" style="background:var(--income)"></span>Money in</span>
+        <span><span class="spend-dot" style="background:var(--expense)"></span>Money out</span>
+      </div>
+      <div class="flow-bars" id="flow-cash-bars"></div>
+      <div class="flow-stack" id="flow-cash-stack"></div>
+    </div>
+
+    <div class="flip-row">
+      <button type="button" class="flip-button" id="month-prev">Previous month</button>
+      <button type="button" class="flip-button" id="month-next">Next month</button>
+    </div>
+
+     <div class="stat balance year-total">
+  <p class="stat-label">Balance at the end of the year</p>
+  <p class="stat-value"><span class="code">TTD</span><span class="year-amount">0.00</span></p>
+</div>
+
+      <div class="entry-box" id="goal-box">
+  <button class="entry-toggle" id="goal-toggle" type="button" aria-expanded="false" aria-controls="goal-panel">
+    <span>Add a goal</span>
+    <span class="arrow" aria-hidden="true">▾</span>
+  </button>
+
+  <div class="entry-panel" id="goal-panel">
+    <div class="entry-inner">
+      <form class="entry-form" id="goal-form">
+
+        <div class="entry-wide">
+          <label for="goal-name">Goal name</label>
+          <input id="goal-name" placeholder="Emergency fund" required>
+        </div>
+
+        <div>
+          <label for="goal-target" id="goal-target-label">Target (TTD)</label>
+          <input id="goal-target" type="number" min="1" step="any" inputmode="decimal" required>
+        </div>
+
+        <div>
+          <label for="goal-start">Set aside now</label>
+          <input id="goal-start" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+
+        <p class="entry-hint entry-wide" id="goal-hint"></p>
+
+        <button class="entry-button" type="submit">Add goal</button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="spend-card">
+  <div id="goal-list"></div>
+</div>
+
+  </section>
+
+
+  <section class="page-section" id="net-worth">
+    <h1 class="stylying">Net Worth & Goals</h1>
+
+    <div class="stats">
+      <div class="stat income">
+        <p class="stat-label">Net worth to date</p>
+        <p class="stat-value"><span class="code">TTD</span><span id="nw-now">0.00</span></p>
+      </div>
+
+      <div class="stat expense">
+        <p class="stat-label">Left to reach goal</p>
+        <p class="stat-value"><span class="code">TTD</span><span id="nw-left">0.00</span></p>
+      </div>
+
+      <div class="stat balance">
+        <p class="stat-label">Net worth goal</p>
+        <p class="stat-value"><span class="code">TTD</span><span id="nw-goal">0.00</span></p>
+      </div>
+    </div>
+
+    <p class="entry-hint" id="nw-note"></p>
+
+    <div class="spend-card">
+      <p class="stat-label">Progress to goal</p>
+      <div class="nw-body">
+        <div class="spend-donut nw-donut">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Net worth progress to goal">
+            <circle class="spend-track" cx="50" cy="50" r="38"/>
+            <circle class="nw-ring" id="nw-ring" cx="50" cy="50" r="38" transform="rotate(-90 50 50)" stroke-dasharray="0 238.76"/>
+          </svg>
+          <div class="spend-center">
+            <small>Goal</small>
+            <b id="nw-pct">–</b>
+            <span id="nw-pct-sub"></span>
+          </div>
+        </div>
+        <div id="nw-goals"></div>
+      </div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Net worth by month</p>
+      <div class="flow-legend">
+  <span><span class="spend-dot" style="background:var(--income)"></span>Above zero</span>
+  <span><span class="spend-dot" style="background:var(--expense)"></span>Below zero</span>
+</div>
+      <p class="entry-hint" id="nw-info">Tap a bar to see the month</p>
+      <div id="nw-bars"></div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Money in vs. money out (running total)</p>
+      <div class="flow-legend">
+        <span><span class="spend-dot" style="background:var(--income)"></span>Money in</span>
+        <span><span class="spend-dot" style="background:var(--expense)"></span>Money out</span>
+      </div>
+      <div id="nw-line"></div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Net worth month by month</p>
+      <div class="nw-scroll" id="nw-table-1"></div>
+    </div>
+
+    <div class="spend-card">
+      <p class="stat-label">Money in and out by category</p>
+      <div class="nw-scroll" id="nw-table-2"></div>
+    </div>
+  </section>
+
+  <section class="page-section" id="Notice!">
+    <h1 class="Notice-Head">NOTICE!</h1>
+    <p class="Notice-board">hello thank you for viewing this side project think of it of example of whats to come with my work if you experience any bugs or problems please contact me at the links below.</p>
+    
+    <div class="email-icon"
+      
+   <a href="mailto:sekreed@proton.me">
+  <img src="styles/proton_circle_full.png" alt="Email me">
+</a>
+
+    <a href="https://github.com/Sekmettq? target="_blank" rel="noopener noreferrer">
+  <img src="styles/github_circle.png" alt="message me">
+</a>
+    </div>
+  </section>
+
+</main>
+
+  <script src="scripts/menu.jsx.js"></script>
+  <script src="scripts/net-worth.js"></script>
+  
+  <script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  function sync() {
+    btn.setAttribute('aria-checked',
+      String(root.getAttribute('data-theme') === 'light'));
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('px-theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+  
+  <script>
+    BranchedMenu.mount('#menu', {
+      items: [{
+        label: 'Main menu',
+        circle: true,
+        children: [
+          { value: 'income-expense', label: 'Income & Expense Tracking' },
+          { value: 'cash-flow',      label: 'Cash Flow & Budgeting' },
+          { value: 'net-worth',      label: 'Net Worth & Goals' },
+          { value: 'Notice!',       label: 'Notice! & Information' }
+        ]
+      }]
+    });
+    BranchedMenu.sidebar({ sidebar: '#sidebar', button: '#menu-toggle' });
+  </script>
+
+  <script>
+  function showSection() {
+    var id = location.hash.slice(1) || 'income-expense';
+    document.querySelectorAll('.page-section').forEach(function (s) {
+      s.hidden = s.id !== id;
+    });
+  }
+  showSection();
+  window.addEventListener('hashchange', showSection);
+  </script>
+
+</body>
+</html>
