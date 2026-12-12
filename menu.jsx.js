@@ -1232,9 +1232,6 @@ updateAll();
 
 
 
-
-
-
 (function () {
   var TAP_MS = 250;
   var HIT_PAD = 10;
